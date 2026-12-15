@@ -43,7 +43,7 @@
             color: var(--accent-blue);
         }
 
-        /* Estrutura Moderna Flexbox para Menus e Sub-menus */
+        /* Estrutura Moderna Flexbox para Menus */
         .grid-menu {
             display: flex;
             flex-wrap: wrap;
@@ -112,8 +112,8 @@
             transform: scale(0.96);
         }
 
-        /* Estrutura Oculta Inicial para Galerias e Sub-menus */
-        .galeria-fotos, .sub-menu {
+        /* Estrutura Oculta Inicial para Galerias */
+        .galeria-fotos {
             display: none;
         }
 
@@ -276,14 +276,189 @@
     <!-- MENUS DE VOLTAR DINÂMICOS -->
     <a href="index.html" id="btn-voltar-home" class="btn-voltar">← Voltar para o Portfólio Principal</a>
     <a onclick="voltarParaMenuPrincipal()" id="btn-voltar-temas" class="btn-voltar" style="display: none;">← Voltar para Categorias de Flyers</a>
-    <a onclick="abrirSubMenuPapelaria()" id="btn-voltar-papelaria" class="btn-voltar" style="display: none;">← Voltar para Papelaria Mãos Criativas</a>
 
     <!-- =========================================================
          1. MENU PRINCIPAL DE FLYERS
          ========================================================= -->
     <div class="grid-menu" id="menu-temas">
-        <!-- Categoria 1: Papelaria Mãos Criativas -->
+        <!-- Categoria 1: Papelaria Mãos Criativas (Abre direto a galeria) -->
         <div class="quadrado-tema">
             <img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (1).jpg" alt="Papelaria Mãos Criativas">
             <h3>PAPELARIA MÃOS CRIATIVAS</h3>
-            <button class="btn-abrir" onclick="abrirSubMenuPapelaria()">Ver Catálogo</button>
+            <button class="btn-abrir" onclick="abrirGaleria('galeria-catalogo-oficial')">Ver Catálogo</button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. GALERIA DE FOTOS (MURAL)
+         ========================================================= -->
+
+    <!-- GALERIA: CATÁLOGO OFICIAL -->
+    <div class="galeria-fotos" id="galeria-catalogo-oficial">
+        <div class="mural-fotos">
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (2).jpg" alt="Flyer 2" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (3).jpg" alt="Flyer 3" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (4).jpg" alt="Flyer 4" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (5).jpg" alt="Flyer 5" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (6).jpg" alt="Flyer 6" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (7).jpg" alt="Flyer 7" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (8).jpg" alt="Flyer 8" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (9).jpg" alt="Flyer 9" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/flyers/papelaria_maos_criativas/catalogo_oficial/catologo_oficial (10).jpg" alt="Flyer 10" onclick="abrirFotoGrande(this)"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         3. JANELA FLUTUANTE (LIGHTBOX NAVEGÁVEL NO CELULAR)
+         ========================================================= -->
+    <div id="visualizadorLightbox" class="lightbox-modal">
+        <span class="lightbox-close" onclick="fecharFotoGrande()">&times;</span>
+        <button class="lightbox-btn lightbox-prev" onclick="mudarFoto(-1); event.stopPropagation();">&#10094;</button>
+        <img class="lightbox-content" id="fotoExpandida">
+        <button class="lightbox-btn lightbox-next" onclick="mudarFoto(1); event.stopPropagation();">&#10095;</button>
+    </div>
+
+    <!-- =========================================================
+         4. LÓGICA INTERATIVA (JAVASCRIPT)
+         ========================================================= -->
+    <script>
+        var listaFotosAtiva = [];
+        var indexFotoAtual = -1;
+        var touchStartX = 0;
+        var touchEndX = 0;
+
+        function esconderTudo() {
+            document.getElementById("menu-temas").style.display = "none";
+            
+            var galerias = document.getElementsByClassName("galeria-fotos");
+            for (var i = 0; i < galerias.length; i++) {
+                galerias[i].style.display = "none";
+            }
+
+            document.getElementById("btn-voltar-home").style.display = "none";
+            document.getElementById("btn-voltar-temas").style.display = "none";
+        }
+
+        function voltarParaMenuPrincipal() {
+            esconderTudo();
+            document.getElementById("menu-temas").style.display = "flex";
+            document.getElementById("btn-voltar-home").style.display = "inline-block";
+        }
+
+        function abrirGaleria(idGaleria) {
+            esconderTudo();
+            
+            var galeriaAlvo = document.getElementById(idGaleria);
+            if (!galeriaAlvo) return;
+            
+            galeriaAlvo.style.display = "block";
+            document.getElementById("btn-voltar-temas").style.display = "inline-block";
+
+            var imagensGerais = galeriaAlvo.querySelectorAll(".mural-coluna img");
+            listaFotosAtiva = [];
+            
+            imagensGerais.forEach(function(img) {
+                listaFotosAtiva.push(img);
+            });
+        }
+
+        function abrirFotoGrande(elementoImg) {
+            var lightbox = document.getElementById("visualizadorLightbox");
+            var imagemGrande = document.getElementById("fotoExpandida");
+            lightbox.style.display = "flex";
+            imagemGrande.src = elementoImg.src;
+            indexFotoAtual = listaFotosAtiva.indexOf(elementoImg);
+        }
+
+        function fecharFotoGrande() {
+            document.getElementById("visualizadorLightbox").style.display = "none";
+        }
+
+        function mudarFoto(direcao) {
+            if (listaFotosAtiva.length === 0 || indexFotoAtual === -1) return;
+            indexFotoAtual += direcao;
+            if (indexFotoAtual >= listaFotosAtiva.length) {
+                indexFotoAtual = 0;
+            } else if (indexFotoAtual < 0) {
+                indexFotoAtual = listaFotosAtiva.length - 1;
+            }
+            document.getElementById("fotoExpandida").src = listaFotosAtiva[indexFotoAtual].src;
+        }
+
+        /* Fechar clicando no fundo escuro */
+        document.getElementById("visualizadorLightbox").addEventListener('click', function(e) {
+            if (e.target === this) {
+                fecharFotoGrande();
+            }
+        });
+
+        /* Navegação via Teclado */
+        document.addEventListener('keydown', function(event) {
+            var lightbox = document.getElementById("visualizadorLightbox");
+            if (lightbox && lightbox.style.display === "flex") {
+                if (event.key === "ArrowRight") {
+                    mudarFoto(1);
+                } else if (event.key === "ArrowLeft") {
+                    mudarFoto(-1);
+                } else if (event.key === "Escape") {
+                    fecharFotoGrande();
+                }
+            }
+        });
+
+        /* Navegação por Gesto no Celular (Swipe) */
+        var lightboxElement = document.getElementById("visualizadorLightbox");
+        
+        lightboxElement.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        lightboxElement.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            tratarDeslize();
+        }, false);
+
+        function tratarDeslize() {
+            var limiteDistancia = 50;
+            if (touchEndX < touchStartX - limiteDistancia) {
+                mudarFoto(1);
+            }
+            if (touchEndX > touchStartX + limiteDistancia) {
+                mudarFoto(-1);
+            }
+        }
+
+        /* Animações Suaves em Cascata ao Abrir Menus e Galerias */
+        function aplicarAnimacaoCascata(container) {
+            if (!container) return;
+            const itens = container.querySelectorAll('.quadrado-tema, .mural-coluna');
+            itens.forEach((item, index) => {
+                item.classList.remove('animar-entrada');
+                item.style.animationDelay = '0s';
+                void item.offsetWidth;
+                item.style.animationDelay = `${Math.min(index * 0.05, 0.6)}s`;
+                item.classList.add('animar-entrada');
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            aplicarAnimacaoCascata(document.getElementById('menu-temas'));
+        });
+
+        const observadorAbas = new MutationObserver((mutacoes) => {
+            mutacoes.forEach((mutacao) => {
+                if (mutacao.attributeName === 'style') {
+                    const alvo = mutacao.target;
+                    if (alvo.style.display === 'flex' || alvo.style.display === 'block') {
+                        aplicarAnimacaoCascata(alvo);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.grid-menu, .galeria-fotos').forEach((secao) => {
+            observadorAbas.observe(secao, { attributes: true, attributeFilter: ['style'] });
+        });
+    </script>
+</body>
+</html>
