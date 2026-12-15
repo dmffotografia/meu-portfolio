@@ -60,12 +60,13 @@
             overflow: hidden;
             text-align: center;
             padding-bottom: 20px;
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
         }
 
         .quadrado-tema:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
             border-color: var(--accent-blue);
+            box-shadow: 0 10px 25px rgba(0, 229, 255, 0.14);
         }
 
         .quadrado-tema img {
@@ -75,6 +76,11 @@
             display: block;
             border-bottom: 1px solid var(--border-color);
             margin-bottom: 15px;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+        }
+
+        .quadrado-tema:hover img {
+            transform: scale(1.04);
         }
 
         .quadrado-tema h3 {
@@ -93,11 +99,17 @@
             border: none;
             border-radius: 6px;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .btn-abrir:hover {
             background-color: #00b8d4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0, 229, 255, 0.35);
+        }
+
+        .btn-abrir:active {
+            transform: scale(0.96);
         }
 
         /* Ocultar abas inativas */
@@ -117,6 +129,8 @@
         .mural-coluna {
             flex: 1 1 calc(33.333% - 15px);
             max-width: calc(33.333% - 10px);
+            overflow: hidden;
+            border-radius: 6px;
         }
 
         .mural-coluna img {
@@ -124,13 +138,13 @@
             height: auto;
             display: block;
             border-radius: 6px;
-            transition: transform 0.3s ease, filter 0.3s ease;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
             box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
 
         .mural-coluna img:hover {
-            transform: scale(1.02);
-            filter: brightness(1.1);
+            transform: scale(1.04);
+            filter: brightness(1.08);
             cursor: pointer;
         }
 
@@ -155,6 +169,7 @@
             max-height: 85vh;
             border-radius: 4px;
             box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+            animation: zoomInLightbox 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lightbox-close {
@@ -176,6 +191,36 @@
         /* Setas Ocultas no Computador */
         .lightbox-btn {
             display: none;
+        }
+
+        /* =========================================================
+           ANIMAÇÕES SUAVES E DINÂMICAS (ENTRADA EM CASCATA)
+           ========================================================= */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomInLightbox {
+            from {
+                opacity: 0;
+                transform: scale(0.93);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animar-entrada {
+            opacity: 0;
+            animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         /* =========================================================
@@ -276,6 +321,11 @@
             <h3>ANIVERSÁRIO ALANA</h3>
             <button class="btn-abrir" onclick="abrirGaleria('galeria-alana', 'infantis')">Ver Fotos</button>
         </div>
+        <div class="quadrado-tema">
+            <img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (11).jpg" alt="Aniversário Eva">
+            <h3>ANIVERSÁRIO EVA</h3>
+            <button class="btn-abrir" onclick="abrirGaleria('galeria-eva', 'infantis')">Ver Fotos</button>
+        </div>
     </div>
 
     <!-- SUB-MENU: FESTAS DE BODAS -->
@@ -360,6 +410,30 @@
             <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_alana/evento_infantil11.jpg" alt="Foto 11" onclick="abrirFotoGrande(this)"></div>
             <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_alana/evento_infantil12.jpg" alt="Foto 12" onclick="abrirFotoGrande(this)"></div>
             <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_alana/evento_infantil13.jpg" alt="Foto 13" onclick="abrirFotoGrande(this)"></div>
+        </div>
+    </div>
+
+    <!-- ÁLBUM: ANIVERSÁRIO EVA -->
+    <div class="galeria-fotos" id="galeria-eva">
+        <div class="mural-fotos">
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (1).jpg" alt="Foto 1" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (2).jpg" alt="Foto 2" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (3).jpg" alt="Foto 3" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (4).jpg" alt="Foto 4" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (5).jpg" alt="Foto 5" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (6).jpg" alt="Foto 6" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (7).jpg" alt="Foto 7" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (8).jpg" alt="Foto 8" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (9).jpg" alt="Foto 9" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (10).jpg" alt="Foto 10" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (11).jpg" alt="Foto 11" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (12).jpg" alt="Foto 12" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (13).jpg" alt="Foto 13" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (14).jpg" alt="Foto 14" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (15).jpg" alt="Foto 15" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (16).jpg" alt="Foto 16" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (17).jpg" alt="Foto 17" onclick="abrirFotoGrande(this)"></div>
+            <div class="mural-coluna"><img src="imagens/aniversarios_infantis/aniversario_eva/aniversario_eva (18).jpg" alt="Foto 18" onclick="abrirFotoGrande(this)"></div>
         </div>
     </div>
 
@@ -550,6 +624,38 @@
                 mudarFoto(-1);
             }
         }
+
+        /* Animações Suaves em Cascata ao Abrir Menus e Galerias */
+        function aplicarAnimacaoCascata(container) {
+            if (!container) return;
+            const itens = container.querySelectorAll('.quadrado-tema, .mural-coluna');
+            itens.forEach((item, index) => {
+                item.classList.remove('animar-entrada');
+                item.style.animationDelay = '0s';
+                void item.offsetWidth;
+                item.style.animationDelay = `${Math.min(index * 0.05, 0.6)}s`;
+                item.classList.add('animar-entrada');
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            aplicarAnimacaoCascata(document.getElementById('menu-temas'));
+        });
+
+        const observadorAbas = new MutationObserver((mutacoes) => {
+            mutacoes.forEach((mutacao) => {
+                if (mutacao.attributeName === 'style') {
+                    const alvo = mutacao.target;
+                    if (alvo.style.display === 'flex' || alvo.style.display === 'block') {
+                        aplicarAnimacaoCascata(alvo);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.grid-menu, .galeria-fotos').forEach((secao) => {
+            observadorAbas.observe(secao, { attributes: true, attributeFilter: ['style'] });
+        });
     </script>
 </body>
 </html>
