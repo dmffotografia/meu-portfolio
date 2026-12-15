@@ -60,12 +60,13 @@
             overflow: hidden;
             text-align: center;
             padding-bottom: 25px;
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
         }
 
         .quadrado-tema:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
             border-color: var(--accent-blue);
+            box-shadow: 0 10px 25px rgba(0, 229, 255, 0.14);
         }
 
         .quadrado-tema img {
@@ -75,6 +76,11 @@
             display: block;
             border-bottom: 1px solid var(--border-color);
             margin-bottom: 15px;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+        }
+
+        .quadrado-tema:hover img {
+            transform: scale(1.04);
         }
 
         .quadrado-tema h3 {
@@ -93,11 +99,17 @@
             border: none;
             border-radius: 6px;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .btn-abrir:hover {
             background-color: #00b8d4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0, 229, 255, 0.35);
+        }
+
+        .btn-abrir:active {
+            transform: scale(0.96);
         }
 
         /* Ocultar abas inativas */
@@ -117,6 +129,8 @@
         .mural-coluna {
             flex: 1 1 calc(33.333% - 15px);
             max-width: calc(33.333% - 10px);
+            overflow: hidden;
+            border-radius: 6px;
         }
 
         .mural-coluna img {
@@ -124,13 +138,13 @@
             height: auto;
             display: block;
             border-radius: 6px;
-            transition: transform 0.3s ease, filter 0.3s ease;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
             box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
 
         .mural-coluna img:hover {
-            transform: scale(1.02);
-            filter: brightness(1.1);
+            transform: scale(1.04);
+            filter: brightness(1.08);
             cursor: pointer;
         }
 
@@ -155,6 +169,7 @@
             max-height: 85vh;
             border-radius: 4px;
             box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+            animation: zoomInLightbox 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lightbox-close {
@@ -176,6 +191,36 @@
         /* Setas Ocultas no Computador */
         .lightbox-btn {
             display: none;
+        }
+
+        /* =========================================================
+           ANIMAÇÕES SUAVES E DINÂMICAS (ENTRADA EM CASCATA)
+           ========================================================= */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomInLightbox {
+            from {
+                opacity: 0;
+                transform: scale(0.93);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animar-entrada {
+            opacity: 0;
+            animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         /* =========================================================
@@ -232,7 +277,6 @@
     <a href="index.html" id="btn-voltar-home" class="btn-voltar">← Voltar para o Portfólio Principal</a>
     <a onclick="voltarParaMenuPrincipal()" id="btn-voltar-temas" class="btn-voltar" style="display: none;">← Voltar para Categorias Comerciais</a>
     <a onclick="abrirSubMenuModa()" id="btn-voltar-moda" class="btn-voltar" style="display: none;">← Voltar para Projetos Moda & Comercial</a>
-    <a onclick="abrirSubMenuRubra()" id="btn-voltar-rubra" class="btn-voltar" style="display: none;">← Voltar para Ensaios Rubra Fashion</a>
 
     <!-- =========================================================
          1. MENU PRINCIPAL DE CATEGORIAS COMERCIAIS
@@ -257,28 +301,16 @@
          2. SUB-MENU: MODA & COMERCIAL (PROJETOS)
          ========================================================= -->
     <div class="grid-menu sub-menu" id="menu-moda">
-        <!-- Projeto: Rubra Fashion -->
+        <!-- Projeto: Rubra Fashion (Abre direto a galeria) -->
         <div class="quadrado-tema">
             <img src="imagens/comercial/moda_e_comercial/rubra_fashion/ensaio_outubro/moda1 (1).jpg" alt="Rubra Fashion">
             <h3>RUBRA FASHION</h3>
-            <button class="btn-abrir" onclick="abrirSubMenuRubra()">Ver Ensaios</button>
+            <button class="btn-abrir" onclick="abrirGaleria('galeria-rubra-outubro', 'moda')">Ver Fotos</button>
         </div>
     </div>
 
     <!-- =========================================================
-         3. SUB-MENU: RUBRA FASHION (ENSAIOS)
-         ========================================================= -->
-    <div class="grid-menu sub-menu" id="menu-rubra">
-        <!-- Ensaio: Outubro -->
-        <div class="quadrado-tema">
-            <img src="imagens/comercial/moda_e_comercial/rubra_fashion/ensaio_outubro/moda1 (2).jpg" alt="Ensaio Outubro">
-            <h3>ENSAIO OUTUBRO</h3>
-            <button class="btn-abrir" onclick="abrirGaleria('galeria-rubra-outubro', 'rubra')">Ver Fotos</button>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         4. GALERIAS DE FOTOS (MURAIS)
+         3. GALERIAS DE FOTOS (MURAIS)
          ========================================================= -->
 
     <!-- GALERIA: PAPELARIA MÃOS CRIATIVAS -->
@@ -308,7 +340,7 @@
         </div>
     </div>
 
-    <!-- GALERIA: RUBRA FASHION - ENSAIO OUTUBRO -->
+    <!-- GALERIA: RUBRA FASHION -->
     <div class="galeria-fotos" id="galeria-rubra-outubro">
         <div class="mural-fotos">
             <div class="mural-coluna"><img src="imagens/comercial/moda_e_comercial/rubra_fashion/ensaio_outubro/moda1 (3).jpg" alt="Moda 3" onclick="abrirFotoGrande(this)"></div>
@@ -361,7 +393,7 @@
     </div>
 
     <!-- =========================================================
-         5. JANELA FLUTUANTE (LIGHTBOX NAVEGÁVEL NO TELEMÓVEL)
+         4. JANELA FLUTUANTE (LIGHTBOX NAVEGÁVEL NO TELEMÓVEL)
          ========================================================= -->
     <div id="visualizadorLightbox" class="lightbox-modal">
         <span class="lightbox-close" onclick="fecharFotoGrande()">&times;</span>
@@ -371,7 +403,7 @@
     </div>
 
     <!-- =========================================================
-         6. LÓGICA INTERATIVA (JAVASCRIPT)
+         5. LÓGICA INTERATIVA (JAVASCRIPT)
          ========================================================= -->
     <script>
         var listaFotosAtiva = [];
@@ -384,9 +416,6 @@
             if (document.getElementById("menu-moda")) {
                 document.getElementById("menu-moda").style.display = "none";
             }
-            if (document.getElementById("menu-rubra")) {
-                document.getElementById("menu-rubra").style.display = "none";
-            }
             
             var galerias = document.getElementsByClassName("galeria-fotos");
             for (var i = 0; i < galerias.length; i++) {
@@ -397,9 +426,6 @@
             document.getElementById("btn-voltar-temas").style.display = "none";
             if (document.getElementById("btn-voltar-moda")) {
                 document.getElementById("btn-voltar-moda").style.display = "none";
-            }
-            if (document.getElementById("btn-voltar-rubra")) {
-                document.getElementById("btn-voltar-rubra").style.display = "none";
             }
         }
 
@@ -415,12 +441,6 @@
             document.getElementById("btn-voltar-temas").style.display = "inline-block";
         }
 
-        function abrirSubMenuRubra() {
-            esconderTudo();
-            document.getElementById("menu-rubra").style.display = "flex";
-            document.getElementById("btn-voltar-moda").style.display = "inline-block";
-        }
-
         function abrirGaleria(idGaleria, origem) {
             esconderTudo();
             
@@ -429,9 +449,7 @@
             
             galeriaAlvo.style.display = "block";
 
-            if (origem === 'rubra') {
-                document.getElementById("btn-voltar-rubra").style.display = "inline-block";
-            } else if (origem === 'moda') {
+            if (origem === 'moda') {
                 document.getElementById("btn-voltar-moda").style.display = "inline-block";
             } else {
                 document.getElementById("btn-voltar-temas").style.display = "inline-block";
@@ -510,6 +528,38 @@
                 mudarFoto(-1);
             }
         }
+
+        /* Animações Suaves em Cascata ao Abrir Menus e Galerias */
+        function aplicarAnimacaoCascata(container) {
+            if (!container) return;
+            const itens = container.querySelectorAll('.quadrado-tema, .mural-coluna');
+            itens.forEach((item, index) => {
+                item.classList.remove('animar-entrada');
+                item.style.animationDelay = '0s';
+                void item.offsetWidth;
+                item.style.animationDelay = `${Math.min(index * 0.05, 0.6)}s`;
+                item.classList.add('animar-entrada');
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            aplicarAnimacaoCascata(document.getElementById('menu-temas'));
+        });
+
+        const observadorAbas = new MutationObserver((mutacoes) => {
+            mutacoes.forEach((mutacao) => {
+                if (mutacao.attributeName === 'style') {
+                    const alvo = mutacao.target;
+                    if (alvo.style.display === 'flex' || alvo.style.display === 'block') {
+                        aplicarAnimacaoCascata(alvo);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.grid-menu, .galeria-fotos').forEach((secao) => {
+            observadorAbas.observe(secao, { attributes: true, attributeFilter: ['style'] });
+        });
     </script>
 </body>
 </html>
