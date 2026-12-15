@@ -475,12 +475,19 @@
         /* =========================================================
            RESPONSIVIDADE EXCLUSIVA PARA CELULAR (ATÉ 768px)
            ========================================================= */
-        @media (max-width: 768px) {
+  @media (max-width: 900px) {
             section {
                 padding: 70px 5% 50px 5%;
             }
 
-            /* Navbar Mobile */
+            /* Navbar Mobile: rola junto com a página sem ficar presa */
+            .navbar,
+            .navbar.scrolled {
+                position: static !important;
+                backdrop-filter: none !important;
+                box-shadow: none !important;
+            }
+
             .nav-container {
                 flex-direction: column;
                 gap: 12px;
@@ -496,11 +503,10 @@
                 font-size: 10pt;
             }
 
-            /* Hero Section Mobile */
+            /* Hero Section Mobile: espaço superior ajustado */
             #home {
-                padding: 130px 5% 80px 5%;
+                padding: 50px 5% 80px 5%;
             }
-
             .hero-title {
                 font-size: 24pt;
             }
