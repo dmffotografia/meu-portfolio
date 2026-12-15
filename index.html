@@ -30,6 +30,7 @@
             color: var(--text-primary);
             font-family: var(--font-family);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         a {
@@ -43,11 +44,17 @@
             top: 0;
             left: 0;
             width: 100%;
-            background-color: rgba(26, 33, 38, 0.95);
+            background-color: rgba(26, 33, 38, 0.92);
             border-bottom: 1px solid var(--border-color);
             z-index: 1000;
             padding: 15px 5%;
             backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(18, 22, 26, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
         .nav-container {
@@ -63,6 +70,7 @@
             font-size: 18pt;
             font-weight: bold;
             color: var(--text-primary);
+            letter-spacing: 0.5px;
         }
 
         .logo span {
@@ -80,10 +88,27 @@
             font-weight: 500;
             color: var(--text-secondary);
             transition: color 0.3s;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent-blue);
+            transition: width 0.3s ease;
         }
 
         .nav-item:hover {
             color: var(--accent-blue);
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
         }
 
         /* Sections Styling */
@@ -106,6 +131,11 @@
             height: 3px;
             background-color: var(--accent-blue);
             margin: 10px auto 0 auto;
+            transition: width 0.4s ease;
+        }
+
+        section:hover .section-title::after {
+            width: 80px;
         }
 
         .section-desc {
@@ -116,11 +146,65 @@
             font-size: 11pt;
         }
 
-        /* Hero Section */
+        /* Hero Section com Fundo Dinâmico Sutil */
         #home {
             padding: 180px 8% 140px 8%;
             text-align: center;
+            position: relative;
+            overflow: hidden;
             background: radial-gradient(circle at 50% 30%, #1e293b 0%, var(--bg-color) 70%);
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: pulseGlow 7s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateX(-50%) scale(1.18);
+                opacity: 1;
+            }
+        }
+
+        /* Animações de Entrada do Hero */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-animate-1 {
+            opacity: 0;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+        }
+
+        .hero-animate-2 {
+            opacity: 0;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+        }
+
+        .hero-animate-3 {
+            opacity: 0;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
         }
 
         .hero-title {
@@ -128,6 +212,8 @@
             font-weight: 800;
             margin-bottom: 20px;
             letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
         }
 
         .hero-title span {
@@ -139,6 +225,8 @@
             color: var(--text-secondary);
             max-width: 750px;
             margin: 0 auto 40px auto;
+            position: relative;
+            z-index: 1;
         }
 
         .cta-container {
@@ -147,6 +235,8 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 15px;
+            position: relative;
+            z-index: 1;
         }
 
         .btn {
@@ -156,8 +246,12 @@
             font-weight: 600;
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
             text-align: center;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
         }
 
         .btn-primary {
@@ -167,7 +261,8 @@
 
         .btn-primary:hover {
             background-color: #00b8d4;
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35);
         }
 
         .btn-secondary {
@@ -177,7 +272,8 @@
 
         .btn-secondary:hover {
             background-color: var(--surface-accent);
-            border-color: var(--text-secondary);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
         }
 
         /* Portfolio Flexbox Layout */
@@ -202,14 +298,35 @@
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid var(--border-color);
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
             display: flex;
             flex-direction: column;
         }
 
         .portfolio-item:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
             border-color: var(--accent-blue);
+            box-shadow: 0 12px 28px rgba(0, 229, 255, 0.12);
+        }
+
+        /* Container da imagem para dar zoom interno suave */
+        .card-img-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .portfolio-item:hover .card-img-wrapper img {
+            transform: scale(1.06);
         }
 
         .item-info {
@@ -262,6 +379,22 @@
             max-width: 400px;
         }
 
+        .about-image-cell img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: block;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .about-image-cell img:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+        }
+
         .about-text-cell {
             flex: 1 1 65%;
         }
@@ -294,7 +427,8 @@
 
         .btn-whatsapp:hover {
             background-color: #00c853;
-            box-shadow: 0 0 15px rgba(0, 230, 118, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.35);
         }
 
         .instagram-link {
@@ -302,11 +436,12 @@
             margin-top: 20px;
             color: var(--text-secondary);
             font-weight: 500;
-            transition: color 0.3s;
+            transition: color 0.3s, transform 0.3s;
         }
 
         .instagram-link:hover {
             color: #ff4081;
+            transform: translateY(-2px);
         }
 
         /* Footer */
@@ -318,6 +453,24 @@
             font-size: 10pt;
             color: var(--text-secondary);
         }
+
+        /* =========================================================
+           CLASSES DE ANIMAÇÃO AO ROLAR A PÁGINA (SCROLL REVEAL)
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.22s; }
+        .delay-3 { transition-delay: 0.34s; }
 
         /* =========================================================
            RESPONSIVIDADE EXCLUSIVA PARA CELULAR (ATÉ 768px)
@@ -395,7 +548,7 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="logo">DAVI <span> MELO</span></div>
             <div class="nav-menu">
@@ -410,11 +563,11 @@
 
     <!-- HOME / HERO SECTION -->
     <section id="home">
-        <h1 class="hero-title">Davi Melo | <span>Design & Fotografia</span></h1>
-        <p class="hero-subtitle">
+        <h1 class="hero-title hero-animate-1">Davi Melo | <span>Design & Fotografia</span></h1>
+        <p class="hero-subtitle hero-animate-2">
             Transformando ideias em experiências visuais de alto impacto. Soluções criativas em identidade visual, flyers e design estratégico para destacar suas redes sociais, unidas à sensibilidade de registrar histórias e momentos reais.
         </p>
-        <div class="cta-container">
+        <div class="cta-container hero-animate-3">
             <a href="#design" class="btn btn-primary">Ver Portfólio</a>
             <a href="#contato" class="btn btn-secondary">Solicitar Orçamento</a>
         </div>
@@ -422,14 +575,16 @@
 
     <!-- DESIGN GRÁFICO SECTION -->
     <section id="design">
-        <h2 class="section-title">Design Gráfico</h2>
-        <p class="section-desc">Artes profissionais criadas de forma estratégica para impulsionar marcas e negócios.</p>
+        <h2 class="section-title reveal">Design Gráfico</h2>
+        <p class="section-desc reveal delay-1">Artes profissionais criadas de forma estratégica para impulsionar marcas e negócios.</p>
         
         <div class="portfolio-table">
             <div class="portfolio-row">
                 <!-- item 1: Redes Sociais -->
-                <div class="portfolio-item">
-                    <img src="imagens/design_social1.jpg" alt="Mockup de Arte para Instagram" style="width: 100%; height: 250px; object-fit: cover; display: block; border-bottom: 1px solid var(--border-color);">
+                <div class="portfolio-item reveal delay-1">
+                    <div class="card-img-wrapper">
+                        <img src="imagens/design_social1.jpg" alt="Mockup de Arte para Instagram">
+                    </div>
                     
                     <div class="item-info">
                         <span class="item-tag tag-design">Redes Sociais</span>
@@ -447,8 +602,10 @@
                 </div>
 
                 <!-- item 2: Flyers -->
-                <div class="portfolio-item">
-                    <img src="imagens/flyer1.jpg" alt="Flyer Profissional" style="width: 100%; height: 250px; object-fit: cover; display: block; border-bottom: 1px solid var(--border-color);">
+                <div class="portfolio-item reveal delay-2">
+                    <div class="card-img-wrapper">
+                        <img src="imagens/flyer1.jpg" alt="Flyer Profissional">
+                    </div>
                     
                     <div class="item-info">
                         <span class="item-tag tag-design">Flyers</span>
@@ -470,14 +627,16 @@
 
     <!-- FOTOGRAFIA SECTION -->
     <section id="fotografia">
-        <h2 class="section-title">Fotografia</h2>
-        <p class="section-desc">Eternizando momentos, emoções e a essência de marcas e ambientes.</p>
+        <h2 class="section-title reveal">Fotografia</h2>
+        <p class="section-desc reveal delay-1">Eternizando momentos, emoções e a essência de marcas e ambientes.</p>
 
         <div class="portfolio-table">
             <div class="portfolio-row">
                 <!-- item 1: Eventos -->
-                <div class="portfolio-item">
-                    <img src="imagens/evento_casamento.jpg" alt="Foto de Eventos" style="width: 100%; height: 250px; object-fit: cover; display: block; border-bottom: 1px solid var(--border-color);">
+                <div class="portfolio-item reveal delay-1">
+                    <div class="card-img-wrapper">
+                        <img src="imagens/evento_casamento.jpg" alt="Foto de Eventos">
+                    </div>
                     
                     <div class="item-info">
                         <span class="item-tag tag-photo">Eventos</span>
@@ -495,8 +654,10 @@
                 </div>
 
                 <!-- item 2: Ensaios -->
-                <div class="portfolio-item">
-                    <img src="imagens/ensaio_fotográfico.jpg" alt="Foto de Ensaio" style="width: 100%; height: 250px; object-fit: cover; display: block; border-bottom: 1px solid var(--border-color);">
+                <div class="portfolio-item reveal delay-2">
+                    <div class="card-img-wrapper">
+                        <img src="imagens/ensaio_fotográfico.jpg" alt="Foto de Ensaio">
+                    </div>
                     
                     <div class="item-info">
                         <span class="item-tag tag-photo">Ensaios</span>
@@ -514,8 +675,10 @@
                 </div>
 
                 <!-- item 3: Comercial / Produtos -->
-                <div class="portfolio-item">
-                    <img src="imagens/produto.jpg" alt="Foto de Produto / Paisagem" style="width: 100%; height: 250px; object-fit: cover; display: block; border-bottom: 1px solid var(--border-color);">
+                <div class="portfolio-item reveal delay-3">
+                    <div class="card-img-wrapper">
+                        <img src="imagens/produto.jpg" alt="Foto de Produto / Paisagem">
+                    </div>
                     
                     <div class="item-info">
                         <span class="item-tag tag-photo">Comercial</span>
@@ -537,17 +700,17 @@
 
     <!-- SOBRE MIM SECTION -->
     <section id="sobre">
-        <h2 class="section-title">Sobre Mim</h2>
-        <p class="section-desc">Conheça a história por trás das lentes e das criações digitais.</p>
+        <h2 class="section-title reveal">Sobre Mim</h2>
+        <p class="section-desc reveal delay-1">Conheça a história por trás das lentes e das criações digitais.</p>
 
         <div class="about-table">
             <div class="about-row">
                 <!-- Coluna da Foto -->
-                <div class="about-image-cell">
-                    <img src="imagens/davi_melo.png.png" alt="Davi Melo" style="width: 100%; height: 500px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border-color); display: block;">
+                <div class="about-image-cell reveal delay-1">
+                    <img src="imagens/davi_melo.png.png" alt="Davi Melo">
                 </div>
                 <!-- Coluna do Texto -->
-                <div class="about-text-cell">
+                <div class="about-text-cell reveal delay-2">
                     <p class="about-p">
                         Minha jornada com o universo visual começou cedo, aos 13 anos. O que começou como curiosidade em um curso de informática e nos primeiros comandos no Photoshop logo virou paixão e propósito. Minha primeira grande missão foi modernizar a identidade visual da empresa de marmitex dos meus pais — ali eu entendi o poder que o design tem de transformar negócios.
                     </p>
@@ -564,7 +727,7 @@
 
     <!-- CONTATO SECTION -->
     <section id="contato">
-        <div class="contact-box">
+        <div class="contact-box reveal">
             <h2 class="section-title">Vamos criar algo incrível juntos?</h2>
             <p class="section-desc" style="margin-bottom: 30px;">
                 Seja para criar a identidade visual da sua marca, bombar suas redes sociais com artes profissionais ou eternizar aquele evento especial em família, eu estou pronto para te ajudar.
@@ -583,6 +746,38 @@
     <footer>
         <p>&copy; 2026 Davi Melo. Todos os direitos reservados.</p>
     </footer>
+
+    <!-- JAVASCRIPT PARA ANIMAÇÕES SUAVES -->
+    <script>
+        // Sombra na barra de navegação ao rolar
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Revelação suave dos elementos ao entrar na tela
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
 
 </body>
 </html>
